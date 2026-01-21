@@ -1,3 +1,47 @@
+%% RR-INTERVAL TIME-REVERSIBILITY ANALYSIS (BLOCKWISE)
+%
+% This script applies a time-reversibility test based on ordinal patterns
+% to RR-interval time series obtained from long-term Holter ECG recordings.
+%
+% For each subject, the RR-interval series is divided into non-overlapping
+% blocks of fixed length. Within each block, a quadratic-form statistic
+% based on grouped ordinal pattern frequencies (D2 statistic) is computed.
+% The null distribution of the test statistic under time-reversibility is
+% approximated via Monte Carlo simulation using a Gaussian limit with an
+% estimated long-run covariance matrix.
+%
+% The procedure yields, for each block:
+%   - a p-value for the null hypothesis of time-reversibility,
+%   - a rejection decision at significance level alpha.
+%
+% Summary measures (average p-value and rejection rate) are reported for
+% each subject, allowing assessment of temporal variability in
+% time-reversibility across the recording.
+%
+% DATA:
+%   Input files contain sequences of RR intervals (in seconds), one value
+%   per heartbeat. Each file corresponds to a single subject.
+%
+% PARAMETERS:
+%   d         : embedding dimension for ordinal patterns
+%   block_len : length of each non-overlapping block (in observations)
+%   alpha     : significance level of the test
+%   G         : partition of ordinal patterns into time-reversed pairs
+%
+% OUTPUT:
+%   Printed summary statistics for each subject and, optionally,
+%   diagnostic plots of the simulated null distribution.
+%
+% DEPENDENCIES:
+%   D2_statistic.m
+%   omega_hat.m
+%   eigVectors.m
+%   simulate_S.m
+%
+% Reproducibility is ensured by fixing the random number generator seed.
+
+
+
 clear; clc; close all; rng(1);
 
 
@@ -5,13 +49,13 @@ clear; clc; close all; rng(1);
 clear; clc; close all;
 
 %% === Load RR-interval data ===
- x = load('011.txt'); % Age 17, Male
- y = load('006.txt'); % Age 32, Male
- z = load('000.txt'); % Age 53, Male
+ %x = load('011.txt'); % Age 17, Male
+ %y = load('006.txt'); % Age 32, Male
+ %z = load('000.txt'); % Age 53, Male
 
-% x = load('002.txt'); % Age 17, Female
-% y = load('005.txt'); % Age 38, Female
-% z = load('007.txt'); % Age 51, Male
+ x = load('413.txt'); % Age 12, Female
+ y = load('005.txt'); % Age 38, Female
+ z = load('007.txt'); % Age 51, Male
 
 
 % Optional subrange (define a, b if desired)
